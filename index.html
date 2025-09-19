@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlowFeed — Social Media UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header>
+            <div class="nav">
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <span>GlowFeed</span>
+                </div>
+                <div class="search">
+                    <input type="search" placeholder="Search posts, people, #hashtags" aria-label="Search" />
+                    <span class="icon" aria-hidden>⌕</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Composer -->
+            <section class="composer" aria-label="Create a post">
+                <div class="avatar" aria-hidden="true"></div>
+                <textarea placeholder="What's happening? Your JS can read this and post."></textarea>
+            </section>
+
+            <!-- FEED -->
+            <section id="feed" aria-live="polite" aria-busy="false"></section>
+
+            <!-- Template -->
+            <template id="post-template">
+                <article class="post-card">
+                    <div class="post-inner">
+                        <header class="post-header">
+                            <div class="avatar" aria-hidden="true"></div>
+                            <div class="user-block">
+                                <div class="username">@username</div>
+                                <div class="handle">@handle</div>
+                            </div>
+                            <div class="time">now</div>
+                        </header>
+
+                        <div class="post-content">Post content goes here…</div>
+
+                        <figure class="post-image">
+                            <img src="" alt="Post image" loading="lazy" />
+                        </figure>
+
+                        <div class="hashtags"></div>
+
+                        <div class="row actions">
+                            <button class="btn like-btn" type="button" aria-pressed="false" data-liked="false">
+                                <span class="dot" aria-hidden="true"></span> Like
+                            </button>
+                            <button class="btn" type="button">Comment</button>
+                            <div class="stats">
+                                <span class="likes">0 likes</span>
+                                <span class="comments-count">0 comments</span>
+                            </div>
+                        </div>
+
+                        <section class="comments"></section>
+                    </div>
+                </article>
+            </template>
+        </main>
+    </div>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+[
+    {
+        "userId": 1,
+        "userName": "tech_guru"
+    },
+    {
+        "userId": 2,
+        "userName": "travel_diary"
+    },
+    {
+        "userId": 3,
+        "userName": "foodie_queen"
+    },
+    {
+        "userId": 4,
+        "userName": "fitness_pro"
+    },
+    {
+        "userId": 5,
+        "userName": "artistic_soul"
+    }
+]

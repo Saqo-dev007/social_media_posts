@@ -1,0 +1,477 @@
+/* ------------------------------
+      Design Tokens
+    ------------------------------ */
+:root {
+    --bg: #0b1020;
+    --bg-elev: #101733;
+    --card: #121a3d;
+    --text: #e6ebff;
+    --muted: #9fb1ff;
+    --accent1: 246 72% 65%;
+    /* pink */
+    --accent2: 224 73% 60%;
+    /* blue */
+    --accent3: 190 90% 45%;
+    /* cyan */
+    --ring: #6ea8ff;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 2px 8px rgba(0, 0, 0, .25);
+}
+
+/* ------------------------------
+      Page Background (animated gradient)
+    ------------------------------ */
+html,
+body {
+    height: fit-content;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--text);
+    background: linear-gradient(120deg, hsl(var(--accent2)/.18), hsl(var(--accent3)/.18) 40%, transparent 60%),
+        radial-gradient(1200px 600px at 10% 0%, hsl(var(--accent1)/.30), transparent 60%),
+        radial-gradient(1200px 600px at 90% 100%, hsl(var(--accent2)/.25), transparent 60%),
+        var(--bg);
+    background-size: 200% 200%, 100% 100%, 100% 100%, auto;
+    animation: bg-pan 16s ease-in-out infinite alternate;
+}
+
+@keyframes bg-pan {
+    to {
+        background-position: 100% 0, 10% 0, 90% 100%, 0 0;
+    }
+}
+
+/* ------------------------------
+      Layout
+    ------------------------------ */
+.app {
+    min-height: 100dvh; 
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+    background: linear-gradient(90deg, hsl(var(--accent2)/.35), hsl(var(--accent1)/.35));
+    color: white;
+    border-bottom: 1px solid hsl(var(--accent2)/.35);
+}
+
+.nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    position: relative;
+    isolation: isolate;
+    background: conic-gradient(from 210deg, hsl(var(--accent1)), hsl(var(--accent2)), hsl(var(--accent3)), hsl(var(--accent1)) 360deg);
+    box-shadow: 0 0 0 3px hsl(var(--accent2)/.35), 0 6px 16px hsl(var(--accent2)/.35);
+    overflow: hidden;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #0b1020, #0e1630);
+}
+
+.search {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px 44px 12px 14px;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--accent2)/.35);
+    background: linear-gradient(180deg, #0f1736, #0c1227);
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.search input::placeholder {
+    color: #a6b3ff;
+    opacity: .7;
+}
+
+.search input:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px hsl(var(--accent2)/.35);
+}
+
+.search .icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .8;
+}
+
+main {
+    max-width: 1100px;
+    margin: 26px auto;
+    padding: 0 20px 60px;
+}
+
+/* ---------------------------------
+      Composer (placeholder for your JS)
+    ---------------------------------- */
+.composer {
+    background: linear-gradient(180deg, #0f1736, #0b1020);
+    border: 1px solid hsl(var(--accent2)/.35);
+    padding: 14px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.composer .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, hsl(var(--accent2)), hsl(var(--accent1)));
+}
+
+.composer textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed hsl(var(--accent2)/.35);
+    background: #0b1020;
+    color: var(--text);
+}
+
+.composer textarea:focus-visible {
+    outline: none;
+    border-style: solid;
+    box-shadow: 0 0 0 3px hsl(var(--accent2)/.25);
+}
+
+/* ------------------------------
+      Feed container (JS will inject here)
+    ------------------------------ */
+#feed {
+    margin-top: 20px;
+    display: grid;
+    gap: 18px;
+}
+
+/* Empty state shown via :empty pseudo-class */
+#feed:empty::before {
+    content: "No posts yet — your JS will populate the feed.";
+    display: block;
+    text-align: center;
+    padding: 28px;
+    border-radius: var(--radius);
+    color: var(--muted);
+    border: 1px dashed hsl(var(--accent2)/.35);
+    background: linear-gradient(180deg, #0f1736, #0b1020);
+}
+
+/* ------------------------------
+      Post Card Styles
+    ------------------------------ */
+.post-card {
+    position: relative;
+    background: linear-gradient(180deg, #0f1736, #0b1020);
+    border: 1px solid hsl(var(--accent2)/.35);
+    border-radius: calc(var(--radius) + 2px);
+    overflow: clip;
+    box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    will-change: transform;
+}
+
+.post-card::before {
+    /* Glow ring */
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(120deg, hsl(var(--accent1)/.8), hsl(var(--accent2)/.8), hsl(var(--accent3)/.8));
+    filter: blur(18px);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, .5);
+    border-color: hsl(var(--accent2)/.6);
+}
+
+.post-card:hover::before {
+    opacity: .16;
+}
+
+.post-inner {
+    position: relative;
+    z-index: 1;
+    padding: 14px 14px 12px;
+    display: grid;
+    gap: 12px;
+}
+
+.post-header {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, hsl(var(--accent1)), hsl(var(--accent2)));
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1);
+}
+
+.user-block {
+    display: grid;
+    line-height: 1.1;
+}
+
+.username {
+    font-weight: 700;
+}
+
+.handle {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.time {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.post-content {
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.post-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid hsl(var(--accent2)/.35);
+    background: #0a0f20;
+}
+
+.post-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scale(1);
+    transition: transform .5s ease;
+}
+
+.post-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 80% 30%, transparent 30%, rgba(0, 0, 0, .3));
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.post-image:hover img {
+    transform: scale(1.03);
+}
+
+.post-image:hover::after {
+    opacity: 1;
+}
+
+.hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hashtags .tag {
+    --g1: hsl(var(--accent1));
+    --g2: hsl(var(--accent2));
+    border: 1px solid hsl(var(--accent2)/.45);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .92rem;
+    background: linear-gradient(90deg, var(--g1), var(--g2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    isolation: isolate;
+}
+
+.hashtags .tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #0e1533, #0b1020);
+    opacity: .7;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn {
+    border: 1px solid hsl(var(--accent2)/.35);
+    background: linear-gradient(180deg, #0f1736, #0b1020);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    border-color: hsl(var(--accent2)/.6);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(.99);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--accent2)/.35);
+}
+
+.like-btn[data-liked="true"] {
+    border-color: hsl(var(--accent1)/.75);
+}
+
+.like-btn[data-liked="true"] .dot {
+    background: hsl(var(--accent1));
+}
+
+.stats {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .95rem;
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 12px;
+}
+
+.comments {
+    margin-top: 4px;
+    display: grid;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed hsl(var(--accent2)/.25);
+}
+
+.comment {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+.comment .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.comment .cbody {
+    display: grid;
+    gap: 4px;
+}
+
+.comment .cuser {
+    font-weight: 700;
+}
+
+.comment .ctext {
+    color: #cfdbff;
+}
+
+/* ------------------------------
+      Helpers
+    ------------------------------ */
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: hsl(var(--accent2));
+    display: inline-block;
+}
+
+/* ------------------------------
+      Accessibility & Motion
+    ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ------------------------------
+      Responsive
+    ------------------------------ */
+@media (min-width: 720px) {
+    #feed {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    #feed {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}

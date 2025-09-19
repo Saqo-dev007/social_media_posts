@@ -1,0 +1,133 @@
+[
+    {
+        "postId": 1,
+        "userId": 1,
+        "postContent": "Exploring the new AI model today 🤖🔥",
+        "postImages": [
+            "https://picsum.photos/seed/ai1/600/400"
+        ],
+        "likes": 230,
+        "time": "2 hours ago",
+        "comments": [
+            {
+                "username": "travel_diary",
+                "comment": "Wow, looks awesome!"
+            },
+            {
+                "username": "foodie_queen",
+                "comment": "Can’t wait to try it!"
+            }
+        ],
+        "hashtags": [
+            "#AI",
+            "#TechLife",
+            "#Innovation"
+        ],
+        "createdAt": "2025-08-25T14:30:00Z"
+    },
+    {
+        "postId": 2,
+        "userId": 2,
+        "postContent": "Just arrived in Paris 🇫🇷✨ The Eiffel Tower never gets old!",
+        "postImages": [
+            "https://picsum.photos/seed/paris1/600/400",
+            "https://picsum.photos/seed/paris2/600/400"
+        ],
+        "likes": 540,
+        "time": "2 hours ago",
+        "comments": [
+            {
+                "username": "tech_guru",
+                "comment": "Take me with you next time!"
+            },
+            {
+                "username": "artistic_soul",
+                "comment": "Beautiful shot!"
+            }
+        ],
+        "hashtags": [
+            "#Paris",
+            "#TravelGoals",
+            "#EiffelTower"
+        ],
+        "createdAt": "2025-08-24T18:10:00Z"
+    },
+    {
+        "postId": 3,
+        "userId": 3,
+        "postContent": "Made homemade sushi 🍣💖 Who’s hungry?",
+        "postImages": [
+            "https://picsum.photos/seed/sushi/600/400"
+        ],
+        "likes": 420,
+        "time": "2 hours ago",
+        "comments": [
+            {
+                "username": "fitness_pro",
+                "comment": "That looks so healthy!"
+            },
+            {
+                "username": "travel_diary",
+                "comment": "Best sushi ever!"
+            }
+        ],
+        "hashtags": [
+            "#Foodie",
+            "#SushiLovers",
+            "#Yummy"
+        ],
+        "createdAt": "2025-08-23T12:45:00Z"
+    },
+    {
+        "postId": 4,
+        "userId": 4,
+        "postContent": "Morning workout done 💪🏋️‍♂️ Feeling strong!",
+        "postImages": [
+            "https://picsum.photos/seed/workout/600/400"
+        ],
+        "likes": 310,
+        "time": "2 hours ago",
+        "comments": [
+            {
+                "username": "tech_guru",
+                "comment": "Keep it up champ!"
+            },
+            {
+                "username": "foodie_queen",
+                "comment": "Teach me your routine!"
+            }
+        ],
+        "hashtags": [
+            "#Fitness",
+            "#Workout",
+            "#Health"
+        ],
+        "createdAt": "2025-08-22T06:20:00Z"
+    },
+    {
+        "postId": 5,
+        "userId": 5,
+        "postContent": "Painted this abstract piece today 🎨✨ What do you think?",
+        "postImages": [
+            "https://picsum.photos/seed/art1/600/400"
+        ],
+        "likes": 690,
+        "time": "2 hours ago",
+        "comments": [
+            {
+                "username": "travel_diary",
+                "comment": "This belongs in a gallery!"
+            },
+            {
+                "username": "fitness_pro",
+                "comment": "Amazing creativity!"
+            }
+        ],
+        "hashtags": [
+            "#Art",
+            "#Abstract",
+            "#CreativeMind"
+        ],
+        "createdAt": "2025-08-21T20:00:00Z"
+    }
+]
